@@ -4,7 +4,10 @@
   "headline": "Production LLM & RAG · Agentic AI",
   "focus": "Inference Optimization · Cloud & MLOps · Evaluation",
   "linkedin_label": "Results in production",
-  "classic": { "label": "GenAI in production", "title": "Inference · Evaluation · MLOps", "tools": "LangGraph · vLLM · Python · Azure · GCP" },
+  "classic": {
+    "label": "GenAI in production",
+    "results": ["*3×* LLM throughput with vLLM · *47%* lower cost", "*6*-agent platform · client reports: *4* h → *30* min"]
+  },
   "results": [
     {"text": "*3×* LLM throughput · *47%* lower cost", "where": "vLLM serving with quantized models"},
     {"text": "Client reports: *4* h → *30* min", "where": "6-agent platform for finance consultants"}

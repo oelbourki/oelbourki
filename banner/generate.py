@@ -125,16 +125,15 @@ def linkedin():
 
 
 def linkedin_classic():
-    """The first LinkedIn layout: skills on top, results below. Skills are the ones the headline leaves out."""
+    """The first LinkedIn layout: skills on top, one line per result."""
     c, x = CONTENT, 830
     body = art(227, 0, 0.5) + bar(800, 52, 292)
-    body += text(x, 74, 20, [["// " + c["classic"]["label"].upper(), "orange", "mono"]], 0.8)
-    body += text(x, 122, 37, [[c["classic"]["title"], "white", "bold"]], -0.6, 594)
-    body += text(x, 156, 23, [[c["classic"]["tools"], "blue", "medium"]], 0, 594)
-    for n, result in enumerate(c["results"]):
-        body += text(x, 212 + n * 62, 28, rich(result["text"]), 0, 594)
-        body += text(x, 237 + n * 62, 19, [[result["where"], "muted", "medium"]], 0, 594)
-    body += text(x, 338, 19, [[c["site"], "orange", "mono"]])
+    body += text(x, 80, 20, [["// " + c["classic"]["label"].upper(), "orange", "mono"]], 0.8)
+    body += text(x, 137, 34, [[c["headline"], "white", "bold"]], -0.6, 594)
+    body += text(x, 176, 23, [[c["focus"], "blue", "medium"]], 0, 594)
+    for n, line in enumerate(c["classic"]["results"]):
+        body += text(x, 243 + n * 41, 24.5, rich(line), 0, 594)
+    body += text(x, 336, 19, [[c["site"], "orange", "mono"], [" · " + c["extra"], "muted", "mono"]])
     return page(1584, 396, body)
 
 
