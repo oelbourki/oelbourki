@@ -100,11 +100,12 @@ def defs():
             f'<linearGradient id="t{n}" gradientUnits="userSpaceOnUse" x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}">'
             f'<stop stop-color="{bright}"/><stop offset=".55" stop-color="#2a6a93"/><stop offset="1" stop-color="{DIM}" stop-opacity=".25"/></linearGradient>'
         )
-    out.append(
-        '<linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="860" y1="0" x2="1100" y2="0">'
-        '<stop stop-color="#fff"/><stop offset=".6" stop-color="#777"/><stop offset="1" stop-color="#000"/></linearGradient>'
-        '<mask id="right" maskUnits="userSpaceOnUse" x="0" y="0" width="1120" height="792"><rect width="1120" height="792" fill="url(#fade)"/></mask>'
-    )
+    # Strokes that fade out towards the text. (A mask would do it too, but not every PNG renderer supports one.)
+    for name, color, start, end, last in (("blue", BLUE, 860, 1040, 0.35), ("teal", TEAL, 900, 1085, 0)):
+        out.append(
+            f'<linearGradient id="{name}" gradientUnits="userSpaceOnUse" x1="{start}" y1="0" x2="{end}" y2="0">'
+            f'<stop stop-color="{color}"/><stop offset="1" stop-color="{color}" stop-opacity="{last}"/></linearGradient>'
+        )
     return "".join(out)
 
 
@@ -139,7 +140,7 @@ def brain():
                 x, y, r = NODES[name]
                 angle = atan2(other[1] - y, other[0] - x)
                 joints.append((x + r * cos(angle), y + r * sin(angle)))
-    out = [f'<g fill="none" stroke="{BLUE}" stroke-linejoin="round"><path d="{lines}" stroke-width="4.6"/><path d="{outline}Z" stroke-width="6.4"/></g>']
+    out = [f'<g fill="none" stroke="url(#blue)" stroke-linejoin="round"><path d="{lines}" stroke-width="4.6"/><path d="{outline}Z" stroke-width="6.4"/></g>']
     for n, (x, y, r) in enumerate(NODES.values()):
         out.append(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{BLUE}"/>')
         out.append(f'<circle class="node" style="animation-delay:{n * 7 % 11 * 0.6:.1f}s" cx="{x}" cy="{y}" r="{r}" fill="#7fd6ff" opacity="0"/>')
@@ -149,7 +150,7 @@ def brain():
 
 def pills():
     return (
-        f'<g fill="none" stroke="{TEAL}" stroke-width="5">'
+        '<g fill="none" stroke="url(#teal)" stroke-width="5">'
         '<rect x="768" y="596" width="200" height="52" rx="26"/><rect x="583" y="679" width="227" height="51" rx="25.5"/>'
         '<circle cx="883" cy="704" r="26"/><circle cx="983" cy="704" r="14"/><circle cx="1051" cy="622" r="14"/><circle cx="1082" cy="704" r="26"/>'
         '<circle cx="787" cy="790" r="16"/><circle cx="686" cy="790" r="27"/>'
@@ -158,4 +159,4 @@ def pills():
 
 
 def drawing(with_pills=True):
-    return f'{circuit()}<g mask="url(#right)">{brain()}{pills() if with_pills else ""}</g>'
+    return circuit() + brain() + (pills() if with_pills else "")

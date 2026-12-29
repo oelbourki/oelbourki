@@ -112,13 +112,13 @@ def linkedin():
     """1584 x 396. The left side stays empty because the profile photo covers it."""
     c, x = CONTENT, 830
     body = art(227, 0, 0.5) + bar(800, 52, 292)
-    body += text(x, 80, 20, [["// " + c["role"].upper(), "orange", "mono"]], 0.8)
-    body += text(x, 138, 34, [[c["headline"], "white", "bold"]], -0.6, 720)
-    body += text(x, 175, 22.5, [[c["focus"], "blue", "medium"]])
+    body += text(x, 74, 20, [["// " + c["role"].upper(), "orange", "mono"]], 0.8)
+    body += text(x, 125, 34, [[c["headline"], "white", "bold"]], -0.6, 720)
+    body += text(x, 158, 22, [[c["focus"], "blue", "medium"]])
     for n, result in enumerate(c["results"]):
-        body += text(x, 232 + n * 54, 25, rich(result["text"]), 0, 720)
-        body += text(x, 254 + n * 54, 15.5, [[result["where"], "muted", "medium"]])
-    body += text(x, 340, 18, [[c["site"], "orange", "mono"], ["  ·  " + c["extra"], "muted", "mono"]])
+        body += text(x, 209 + n * 59, 25, rich(result["text"]), 0, 720)
+        body += text(x, 232 + n * 59, 16.5, [[result["where"], "muted", "medium"]])
+    body += text(x, 336, 18, [[c["site"], "orange", "mono"], [" · " + c["extra"], "muted", "mono"]])
     return page(1584, 396, body)
 
 
@@ -165,10 +165,11 @@ def button(label, primary=False):
 
 def main():
     OUT.mkdir(exist_ok=True)
-    for name, layout, scale in (("banner", github, 2), ("banner-phone", phone, 1), ("banner-linkedin", linkedin, 2)):
+    for name, layout, png in (("banner", github, True), ("banner-phone", phone, False), ("banner-linkedin", linkedin, True)):
         svg = layout()
         (OUT / f"{name}.svg").write_text(svg, encoding="utf-8")
-        cairosvg.svg2png(bytestring=svg.encode(), write_to=str(OUT / f"{name}.png"), scale=scale)
+        if png:
+            cairosvg.svg2png(bytestring=svg.encode(), write_to=str(OUT / f"{name}.png"), scale=2)
         print(f"assets/{name}.svg  {len(svg) // 1024} KB")
     for n, label in enumerate(CONTENT["buttons"]):
         (OUT / f"button-{label.lower()}.svg").write_text(button(label, primary=n == 0), encoding="utf-8")
