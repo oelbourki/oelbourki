@@ -1,10 +1,15 @@
 <a href="https://oelbourki.com/?utm_source=github">
-  <img src="assets/banner.png" alt="Otmane El Bourki, AI Engineer: RAG, agents and inference. 3× LLM throughput, 47% lower serving cost, client reports in 30 minutes instead of half a day." />
+  <img src="assets/banner.png" alt="Otmane El Bourki, AI Engineer: RAG, agents and inference. 3× LLM throughput at 47% lower cost for a hospitality startup. Client reports in 30 minutes, not half a day, at a finance consultancy." />
 </a>
 
 I build retrieval, agents and inference for language models, and take them from first prototype to daily use. Now building AI tools at ALTEN, after shipping in finance and hospitality.
 
 **[Portfolio](https://oelbourki.com/?utm_source=github)** &nbsp;·&nbsp; **[LinkedIn](https://www.linkedin.com/in/oelbourki)** &nbsp;·&nbsp; **[Email](mailto:otmane.elbourki@gmail.com)**
+
+## Results in production
+
+- **3× LLM throughput at 47% lower serving cost.** At Tetricks, a hospitality startup, I built the vLLM serving stack with quantized models (AWQ/GPTQ) and dynamic batching. Both figures compare it with the baseline serving setup.
+- **Client reports in 30 minutes, not half a day.** At Impactera, an ESG and finance consultancy, I built a team of AI agents that gathers the data, reads the documents and drafts the report for the consultants.
 
 ## Projects
 
