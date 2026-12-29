@@ -1,17 +1,24 @@
 <a href="https://oelbourki.com/?utm_source=github">
-  <img src="assets/banner.png" alt="Otmane El Bourki, AI Engineer: RAG, agents and inference. 3× LLM throughput at 47% lower cost for a hospitality startup. Client reports in 30 minutes, not half a day, at a finance consultancy." />
+  <picture>
+    <source media="(max-width: 600px)" srcset="assets/banner-phone.svg" />
+    <img src="assets/banner.svg" width="100%" alt="Otmane El Bourki, AI Engineer at ALTEN. 3× LLM throughput at 47% lower cost with vLLM at Tetricks, a hospitality startup. Client reports cut from 4 hours to 30 minutes with a 6-agent platform at Impactera, a finance consultancy." />
+  </picture>
 </a>
 
-I build retrieval, agents and inference for language models, and take them from first prototype to daily use. Now building AI tools at ALTEN, after shipping in finance and hospitality.
+I build retrieval, agents and inference for language models, and take them from first prototype to daily use. I care about what happens under the model as much as what comes out of it: how the text was split, how the GPU is used, and how you know the answer is right.
 
-**[Portfolio](https://oelbourki.com/?utm_source=github)** &nbsp;·&nbsp; **[LinkedIn](https://www.linkedin.com/in/oelbourki)** &nbsp;·&nbsp; **[Email](mailto:otmane.elbourki@gmail.com)**
+<a href="https://oelbourki.com/?utm_source=github"><img src="assets/button-portfolio.svg" height="40" alt="Portfolio" /></a>
+<a href="https://www.linkedin.com/in/oelbourki"><img src="assets/button-linkedin.svg" height="40" alt="LinkedIn" /></a>
+<a href="mailto:otmane.elbourki@gmail.com"><img src="assets/button-email.svg" height="40" alt="Email" /></a>
 
-## Results in production
+## In production
 
-- **3× LLM throughput at 47% lower serving cost.** At Tetricks, a hospitality startup, I built the vLLM serving stack with quantized models (AWQ/GPTQ) and dynamic batching. Both figures compare it with the baseline serving setup.
-- **Client reports in 30 minutes, not half a day.** At Impactera, an ESG and finance consultancy, I built a team of AI agents that gathers the data, reads the documents and drafts the report for the consultants.
+| Result | How |
+|---|---|
+| **3× LLM throughput, 47% lower cost**<br><sub>Tetricks, hospitality startup</sub> | Built the vLLM serving stack with AWQ/GPTQ quantized models and dynamic batching. Compared with the baseline serving setup. |
+| **Client reports: 4 hours to 30 minutes**<br><sub>Impactera, ESG and finance consultancy</sub> | Mapped the work with the consultants, then built a LangGraph platform where a supervisor directs 6 agents: they read documents, query data, research the web and draft the report. |
 
-## Projects
+## Open source
 
 <table>
   <tr>
@@ -30,24 +37,28 @@ I build retrieval, agents and inference for language models, and take them from 
   </tr>
 </table>
 
-- **[codibox](https://github.com/oelbourki/codibox)**: runs Python written by an LLM in a Docker sandbox with no network access, and returns the charts and files. `pip install codibox`
-- **[Matrix](https://github.com/oelbourki/matrix)**: linear algebra from scratch, in plain Python and in CUDA for the GPU.
-- **[GitOps on Kubernetes](https://github.com/oelbourki/Inception-of-Things)**: push to Git, and Argo CD updates the cluster.
+| Project | What it does |
+|---|---|
+| **[codibox](https://github.com/oelbourki/codibox)** <br> [![PyPI](https://img.shields.io/pypi/v/codibox?label=PyPI&color=0297de)](https://pypi.org/project/codibox/) | Runs Python written by an LLM in a Docker sandbox with no network access, and returns the charts and files. |
+| **[Matrix](https://github.com/oelbourki/matrix)** | Linear algebra from scratch: in plain Python to understand it, and in CUDA to run it on a GPU. |
+| **[GitOps on Kubernetes](https://github.com/oelbourki/Inception-of-Things)** | Push to Git, and Argo CD updates the cluster. From an empty virtual machine to a self-hosted GitLab. |
 
 ## Writing
 
-- [GraphRAG in production: hybrid retrieval that auditors can trust](https://oelbourki.com/writing/graphrag-production/?utm_source=github)
-- [Multi-agent orchestration with LangGraph: patterns that survive production](https://oelbourki.com/writing/multi-agent-orchestration/?utm_source=github)
+- **[GraphRAG in production](https://oelbourki.com/writing/graphrag-production/?utm_source=github)**: hybrid retrieval that auditors can trust
+- **[Multi-agent orchestration with LangGraph](https://oelbourki.com/writing/multi-agent-orchestration/?utm_source=github)**: patterns that survive production
 
 ## Tools I use most
 
-- **RAG and agents:** LangGraph, GraphRAG, Neo4j, pgvector, Qdrant, MCP
-- **Models and inference:** vLLM, AWQ/GPTQ, LoRA fine-tuning, PyTorch
-- **Evaluation:** RAG evaluation, LLM-as-judge, LangSmith
-- **Production:** Python, FastAPI, Docker, Kubernetes, Azure, GCP
+**RAG and agents** &nbsp; LangGraph · GraphRAG · Neo4j · pgvector · Qdrant · MCP<br>
+**Models and inference** &nbsp; vLLM · AWQ/GPTQ · LoRA fine-tuning · PyTorch<br>
+**Evaluation** &nbsp; RAG evaluation · LLM-as-judge · LangSmith<br>
+**Production** &nbsp; Python · FastAPI · Docker · Kubernetes · Azure · GCP
 
 ## Community
 
 I founded [1337 AI](https://github.com/1337-Artificial-Intelligence), a student AI community that grew to 300+ members, and mentored at the ThinkAI and HackAI hackathons.
 
 I'm always glad to talk with teams working on production LLM systems, especially around Paris.
+
+<sub>The banner is generated with Python: <a href="banner/generate.py">see how</a>.</sub>

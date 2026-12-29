@@ -1,0 +1,178 @@
+#!/usr/bin/env python3
+"""Generate the profile banner as SVG and PNG.
+
+    pip install fonttools uharfbuzz cairosvg
+    python banner/generate.py
+
+Change the words in content.json, the drawing in artwork.py, or the layouts below.
+Text is converted to outlines, so the SVG looks the same everywhere without any font.
+"""
+
+import json
+from html import escape
+from pathlib import Path
+
+import cairosvg
+import uharfbuzz as hb
+
+import artwork
+
+HERE = Path(__file__).parent
+OUT = HERE.parent / "assets"
+CONTENT = json.loads((HERE / "content.json").read_text(encoding="utf-8"))
+
+ORANGE, WHITE, BLUE, TEXT, MUTED = "#fd734e", "#f3f5ff", "#3d9ff0", "#d9dee6", "#8d98a8"
+COLORS = {"orange": ORANGE, "white": WHITE, "blue": BLUE, "text": TEXT, "muted": MUTED, "dark": "#1a0a05"}
+
+
+def load(name):
+    face = hb.Face(hb.Blob.from_file_path(str(HERE / "fonts" / name)))
+    return hb.Font(face), face.upem
+
+
+FONTS = {
+    "bold": load("Inter-ExtraBold.otf"),
+    "medium": load("Inter-Medium.otf"),
+    "mono": load("DejaVuSansMono.ttf"),
+}
+
+
+def text(x, y, size, parts, tracking=0.0, max_width=None):
+    """Draw [text, color, font] parts one after the other, as outlines."""
+    out, start = [], x
+    for value, color, name in parts:
+        font, upem = FONTS[name]
+        scale = size / upem
+        buffer = hb.Buffer()
+        buffer.add_str(value)
+        buffer.guess_segment_properties()
+        hb.shape(font, buffer)
+        path = []
+        for info, pos in zip(buffer.glyph_infos, buffer.glyph_positions):
+            pen = hb.DrawFuncs()
+            to = lambda px, py, ox=x + pos.x_offset * scale: f"{ox + px * scale:.1f} {y - py * scale:.1f}"
+            pen.set_move_to_func(lambda a, b, d, to=to: d.append("M" + to(a, b)))
+            pen.set_line_to_func(lambda a, b, d, to=to: d.append("L" + to(a, b)))
+            pen.set_quadratic_to_func(lambda a, b, c, e, d, to=to: d.append(f"Q{to(a, b)} {to(c, e)}"))
+            pen.set_cubic_to_func(lambda a, b, c, e, f, g, d, to=to: d.append(f"C{to(a, b)} {to(c, e)} {to(f, g)}"))
+            pen.set_close_path_func(lambda d: d.append("Z"))
+            font.draw_glyph(info.codepoint, pen, path)
+            x += pos.x_advance * scale + tracking
+        out.append(f'<path fill="{COLORS[color]}" d="{"".join(path)}"/>')
+    if max_width and x - start > max_width:
+        raise SystemExit(f"Too long by {x - start - max_width:.0f}px: {''.join(p[0] for p in parts)!r}")
+    return "".join(out)
+
+
+def text_width(value, size, name):
+    font, upem = FONTS[name]
+    buffer = hb.Buffer()
+    buffer.add_str(value)
+    buffer.guess_segment_properties()
+    hb.shape(font, buffer)
+    return sum(p.x_advance for p in buffer.glyph_positions) * size / upem
+
+
+def rich(value, base="text"):
+    """'*3×* faster' becomes an orange bold part and a normal part."""
+    return [[bit, "orange" if n % 2 else base, "bold" if n % 2 else "medium"] for n, bit in enumerate(value.split("*")) if bit]
+
+
+STYLE = """<style>
+.signal{animation:run 8s linear infinite}.node{animation:glow 6.6s ease-in-out infinite}
+@keyframes run{0%{stroke-dashoffset:4;opacity:0}4%{opacity:.9}30%{opacity:.9}36%,100%{stroke-dashoffset:-100;opacity:0}}
+@keyframes glow{0%,30%,100%{opacity:0}14%{opacity:.55}}
+@media (prefers-reduced-motion:reduce){.signal,.node{animation:none}}
+</style>"""
+
+
+def page(width, height, body, radius=0, glow=(0.76, 0.52)):
+    c = CONTENT
+    title = f"{c['name']}, {c['role'].replace('@', 'at')}. " + " ".join(f"{r['text']} ({r['where']}).".replace("*", "") for r in c["results"])
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img" aria-label="{escape(title)}">
+<title>{escape(title)}</title>{STYLE}<defs>{artwork.defs()}
+<radialGradient id="glow" cx="{glow[0]}" cy="{glow[1]}" r=".42"><stop stop-color="#14304a"/><stop offset="1" stop-color="#14304a" stop-opacity="0"/></radialGradient>
+<linearGradient id="base" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#02070a"/><stop offset="1" stop-color="#0c1218"/></linearGradient>
+<pattern id="dots" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#16314a" fill-opacity=".75"/></pattern>
+<clipPath id="card"><rect width="{width}" height="{height}" rx="{radius}"/></clipPath></defs>
+<g clip-path="url(#card)"><rect width="{width}" height="{height}" fill="url(#base)"/><rect width="{width}" height="{height}" fill="url(#glow)"/><rect width="{width}" height="{height}" fill="url(#dots)"/>
+{body}</g></svg>
+"""
+
+
+def art(x, y, scale, **options):
+    return f'<g transform="translate({x} {y}) scale({scale})">{artwork.drawing(**options)}</g>'
+
+
+def bar(x, y, height, width=5):
+    return f'<rect x="{x}" y="{y}" width="{width}" height="{height}" rx="{width / 2}" fill="{ORANGE}"/>'
+
+
+def linkedin():
+    """1584 x 396. The left side stays empty because the profile photo covers it."""
+    c, x = CONTENT, 830
+    body = art(227, 0, 0.5) + bar(800, 52, 292)
+    body += text(x, 80, 20, [["// " + c["role"].upper(), "orange", "mono"]], 0.8)
+    body += text(x, 138, 34, [[c["headline"], "white", "bold"]], -0.6, 720)
+    body += text(x, 175, 22.5, [[c["focus"], "blue", "medium"]])
+    for n, result in enumerate(c["results"]):
+        body += text(x, 232 + n * 54, 25, rich(result["text"]), 0, 720)
+        body += text(x, 254 + n * 54, 15.5, [[result["where"], "muted", "medium"]])
+    body += text(x, 340, 18, [[c["site"], "orange", "mono"], ["  ·  " + c["extra"], "muted", "mono"]])
+    return page(1584, 396, body)
+
+
+def github():
+    """1280 x 460. Larger text, because GitHub shows it at about half size."""
+    c, x = CONTENT, 618
+    body = art(-26, 12, 0.55) + bar(584, 52, 356, 6)
+    body += text(x, 78, 22, [["// " + c["role"].upper(), "orange", "mono"]], 0.8)
+    body += text(x, 136, 46, [[c["name"], "white", "bold"]], -1, 630)
+    body += text(x, 178, 27, [[c["headline"], "blue", "medium"]], 0, 630)
+    for n, result in enumerate(c["results"]):
+        body += text(x, 246 + n * 80, 31, rich(result["text"]), -0.2, 640)
+        body += text(x, 277 + n * 80, 22, [[result["where"], "muted", "medium"]], 0, 640)
+    body += text(x, 404, 21, [[c["site"], "orange", "mono"], [" · " + c["extra"], "muted", "mono"]])
+    return page(1280, 460, body, radius=16)
+
+
+def phone():
+    """720 x 640. Drawing on top, text below, readable on a phone."""
+    c, x = CONTENT, 62
+    body = '<g opacity=".9">' + art(62, -4, 0.6, with_pills=False) + "</g>"
+    body += '<linearGradient id="down" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#050b10" stop-opacity="0"/><stop offset="1" stop-color="#050b10"/></linearGradient><rect y="180" width="720" height="130" fill="url(#down)"/><rect y="309" width="720" height="331" fill="#050b10"/>'
+    body += bar(30, 322, 288, 6)
+    body += text(x, 344, 24, [["// " + c["role"].upper(), "orange", "mono"]], 0.5)
+    body += text(x, 400, 48, [[c["name"], "white", "bold"]], -1, 640)
+    body += text(x, 440, 29, [[c["headline"], "blue", "medium"]], 0, 640)
+    for n, result in enumerate(c["results"]):
+        body += text(x, 502 + n * 76, 32, rich(result["text"]), -0.3, 640)
+        body += text(x, 534 + n * 76, 24, [[result["where"], "muted", "medium"]], 0, 640)
+    return page(720, 640, body, radius=16, glow=(0.6, 0.75))
+
+
+def button(label, primary=False):
+    """A link button that reads well on GitHub's light and dark pages."""
+    size, pad = 17, 20
+    width = pad * 2 + text_width(label, size, "medium")
+    fill, color = (ORANGE, "dark") if primary else ("#0c1a26", "white")
+    edge = "" if primary else f' stroke="{BLUE}" stroke-opacity=".7"'
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width:.0f} 40" width="{width:.0f}" height="40" role="img" aria-label="{escape(label)}">'
+        f'<rect x=".75" y=".75" width="{width - 1.5:.1f}" height="38.5" rx="8" fill="{fill}"{edge}/>{text(pad, 26, size, [[label, color, "medium"]])}</svg>\n'
+    )
+
+
+def main():
+    OUT.mkdir(exist_ok=True)
+    for name, layout, scale in (("banner", github, 2), ("banner-phone", phone, 1), ("banner-linkedin", linkedin, 2)):
+        svg = layout()
+        (OUT / f"{name}.svg").write_text(svg, encoding="utf-8")
+        cairosvg.svg2png(bytestring=svg.encode(), write_to=str(OUT / f"{name}.png"), scale=scale)
+        print(f"assets/{name}.svg  {len(svg) // 1024} KB")
+    for n, label in enumerate(CONTENT["buttons"]):
+        (OUT / f"button-{label.lower()}.svg").write_text(button(label, primary=n == 0), encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
