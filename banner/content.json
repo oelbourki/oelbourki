@@ -3,6 +3,7 @@
   "role": "AI Engineer",
   "headline": "Production LLM & RAG · Agentic AI",
   "focus": "Inference Optimization · Cloud & MLOps · Evaluation",
+  "tagline": ["Turning LLM demos into", "reliable production systems"],
   "results": [
     {"text": "*3×* LLM throughput · *47%* lower cost", "where": "vLLM serving with quantized models"},
     {"text": "Client reports: *4* h → *30* min", "where": "6-agent platform for finance consultants"}

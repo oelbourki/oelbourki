@@ -114,13 +114,13 @@ def linkedin():
     """1584 x 396. The left side stays empty because the profile photo covers it."""
     c, x = CONTENT, 830
     body = art(227, 0, 0.5) + bar(800, 52, 292)
-    body += text(x, 74, 20, [["// " + c["role"].upper(), "orange", "mono"]], 0.8)
-    body += text(x, 125, 34, [[c["headline"], "white", "bold"]], -0.6, 720)
-    body += text(x, 158, 22, [[c["focus"], "blue", "medium"]])
+    # LinkedIn already shows the job title and keywords in the headline, so the banner adds a promise and proof.
+    for n, line in enumerate(c["tagline"]):
+        body += text(x, 92 + n * 46, 40, [[line, "white", "bold"]], -0.8, 700)
     for n, result in enumerate(c["results"]):
-        body += text(x, 209 + n * 59, 25, rich(result["text"]), 0, 720)
-        body += text(x, 232 + n * 59, 16.5, [[result["where"], "muted", "medium"]])
-    body += text(x, 336, 18, [[c["site"], "orange", "mono"], [" · " + c["extra"], "muted", "mono"]])
+        body += text(x, 204 + n * 64, 27, rich(result["text"]), 0, 700)
+        body += text(x, 230 + n * 64, 18, [[result["where"], "muted", "medium"]], 0, 700)
+    body += text(x, 338, 18, [[c["site"], "orange", "mono"], [" · " + c["extra"], "muted", "mono"]])
     return page(1584, 396, body)
 
 
