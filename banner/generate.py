@@ -129,8 +129,8 @@ def github():
     c, x = CONTENT, 618
     body = art(-26, -8, 0.55) + bar(584, 54, 312, 6)
     body += text(x, 80, 22, [["// " + c["role"].upper(), "orange", "mono"]], 0.8)
-    body += text(x, 138, 39, [[c["headline"], "white", "bold"]], -0.7, 640)
-    body += text(x, 178, 24.5, [[c["focus"], "blue", "medium"]], 0, 640)
+    body += text(x, 136, 37, [[c["headline"], "white", "bold"]], -0.7, 616)
+    body += text(x, 176, 23.6, [[c["focus"], "blue", "medium"]], 0, 616)
     for n, result in enumerate(c["results"]):
         body += text(x, 244 + n * 80, 31, rich(result["text"]), -0.2, 640)
         body += text(x, 276 + n * 80, 22, [[result["where"], "muted", "medium"]], 0, 640)

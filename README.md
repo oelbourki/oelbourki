@@ -20,24 +20,24 @@ At **Tetricks**, I built the vLLM serving stack with quantized models (AWQ/GPTQ)
   <tr>
     <td width="50%" valign="top">
       <a href="https://github.com/oelbourki/AgenticDataAnalyst"><img src="assets/project-agentic-data-analyst.svg" width="100%" alt="A question turning into a chart" /></a>
-      <br /><br /><b><a href="https://github.com/oelbourki/AgenticDataAnalyst">Agentic Data Analyst</a></b><br />
+      <br /><b><a href="https://github.com/oelbourki/AgenticDataAnalyst">Agentic Data Analyst</a></b><br />
       Ask a question about a CSV file. The agent writes the Python, repairs its own errors and shows you the chart.
     </td>
     <td width="50%" valign="top">
       <a href="https://github.com/oelbourki/Real-Estate-AI-Deep-Agents"><img src="assets/project-real-estate.svg" width="100%" alt="Six agents working around one house" /></a>
-      <br /><br /><b><a href="https://github.com/oelbourki/Real-Estate-AI-Deep-Agents">Real Estate AI Deep Agents</a></b><br />
+      <br /><b><a href="https://github.com/oelbourki/Real-Estate-AI-Deep-Agents">Real Estate AI Deep Agents</a></b><br />
       Six agents search listings, study the area and calculate the return. Tested Python does the maths, never the model.
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
       <a href="https://github.com/oelbourki/codibox"><img src="assets/project-codibox.svg" width="100%" alt="Code running inside a closed box, with a chart coming out" /></a>
-      <br /><br /><b><a href="https://github.com/oelbourki/codibox">codibox</a></b> &nbsp;<a href="https://pypi.org/project/codibox/"><img src="https://img.shields.io/pypi/v/codibox?label=PyPI&color=0297de" alt="PyPI version" /></a><br />
+      <br /><b><a href="https://github.com/oelbourki/codibox">codibox</a></b> &nbsp;<a href="https://pypi.org/project/codibox/"><img src="https://img.shields.io/pypi/v/codibox?label=PyPI&color=0297de" alt="PyPI version" /></a><br />
       Runs Python written by an LLM in a Docker sandbox with no network access, and returns the charts and files.
     </td>
     <td width="50%" valign="top">
       <a href="https://github.com/oelbourki/matrix"><img src="assets/project-matrix.svg" width="100%" alt="A row times a column giving one cell of a matrix" /></a>
-      <br /><br /><b><a href="https://github.com/oelbourki/matrix">Matrix</a></b><br />
+      <br /><b><a href="https://github.com/oelbourki/matrix">Matrix</a></b><br />
       Linear algebra from scratch: in plain Python to understand it, and in CUDA to run it on a GPU.
     </td>
   </tr>
