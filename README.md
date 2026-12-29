@@ -1,126 +1,48 @@
-<img width="2000" height="600" alt="Blue Geometric Technology LinkedIn Banner (4)" src="https://github.com/user-attachments/assets/80a40db7-d6fe-45f9-9390-b045711cb26e" />
-
-<h1 align="center">👋 Hi, I'm Otmane El Bourki</h1>
-
-<h3 align="center">AI Engineer | Building LLM Agents, RAG Systems & Production AI Infrastructure</h3>
-
-<p align="center">
-  <a href="mailto:otmane.elbourki@gmail.com" target="blank">
-    <img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"/>
-  </a>
-  <a href="https://linkedin.com/in/oelbourki" target="blank">
-    <img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/>
-  </a>
-  <a href="https://github.com/oelbourki" target="blank">
-    <img src="https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/>
-  </a>
-</p>
-
----
-
-## 🔭 What I'm Working On
-
-- 🚀 Building **multi-agent AI systems** with LangGraph & CrewAI for enterprise automation
-- 🔍 Architecting **GraphRAG pipelines** combining Neo4j knowledge graphs with vector search
-- ⚡ Optimizing **LLM inference** with quantization, vLLM, and custom serving infrastructure
-- 🏗️ Deploying **production AI systems** on GCP/AWS with containerized microservices
-
----
-
-## 🛠️ Tech Stack
-
-### LLMs & Agentic AI
-![LangChain](https://img.shields.io/badge/LangChain-1C3C3C?style=flat-square&logo=langchain&logoColor=white)
-![LangGraph](https://img.shields.io/badge/LangGraph-FF6B6B?style=flat-square)
-![CrewAI](https://img.shields.io/badge/CrewAI-00D9FF?style=flat-square)
-![Neo4j](https://img.shields.io/badge/Neo4j-008CC1?style=flat-square&logo=neo4j&logoColor=white)
-![DSPy](https://img.shields.io/badge/DSPy-FF6B35?style=flat-square)
-
-### Model Optimization
-![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)
-![Hugging Face](https://img.shields.io/badge/Hugging%20Face-FFD21E?style=flat-square&logo=huggingface&logoColor=black)
-![vLLM](https://img.shields.io/badge/vLLM-FF6B6B?style=flat-square)
-![TensorRT](https://img.shields.io/badge/TensorRT-76B900?style=flat-square&logo=nvidia&logoColor=white)
-![ONNX](https://img.shields.io/badge/ONNX-005CED?style=flat-square&logo=onnx&logoColor=white)
-
-### Cloud & Infrastructure
-![GCP](https://img.shields.io/badge/Google%20Cloud-4285F4?style=flat-square&logo=googlecloud&logoColor=white)
-![AWS](https://img.shields.io/badge/AWS-232F3E?style=flat-square&logo=amazonaws&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
-![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=flat-square&logo=kubernetes&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
-
-### Data & Vector DBs
-![Neo4j](https://img.shields.io/badge/Neo4j-008CC1?style=flat-square&logo=neo4j&logoColor=white)
-![Redis](https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white)
-![Qdrant](https://img.shields.io/badge/Qdrant-FF6B6B?style=flat-square)
-![ChromaDB](https://img.shields.io/badge/ChromaDB-FF6B6B?style=flat-square)
-
-### MLOps & Observability
-![Prometheus](https://img.shields.io/badge/Prometheus-E6522C?style=flat-square&logo=prometheus&logoColor=white)
-![Grafana](https://img.shields.io/badge/Grafana-F46800?style=flat-square&logo=grafana&logoColor=white)
-![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
-
-### Languages & Core
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![REST API](https://img.shields.io/badge/REST%20API-FF6B6B?style=flat-square)
-
----
-
-## 📊 GitHub Stats
-
-<!-- Light Mode -->
-<div align="center"> 
-<a href="https://github.com/oelbourki#gh-light-mode-only">
-<img height=259 src="./profile/top-langs-light.svg#gh-light-mode-only" alt="Top Languages" />
+<a href="https://oelbourki.com/?utm_source=github">
+  <img src="assets/banner.png" alt="Otmane El Bourki, AI Engineer: RAG, agents and inference. 3× LLM throughput, 47% lower serving cost, client reports in 30 minutes instead of half a day." />
 </a>
-<a href="https://github.com/oelbourki#gh-light-mode-only">
-<img height=240 src="./profile/stats-light.svg#gh-light-mode-only" alt="GitHub Stats" />
-</a>
-</div>
 
-<!-- Dark Mode -->
-<div align="center"> 
-<a href="https://github.com/oelbourki#gh-dark-mode-only">
-<img height=259 src="./profile/top-langs-dark.svg#gh-dark-mode-only" alt="Top Languages" />
-</a>
-<a href="https://github.com/oelbourki#gh-dark-mode-only">
-<img height=240 src="./profile/stats-dark.svg#gh-dark-mode-only" alt="GitHub Stats" />
-</a>
-</div>
+I build retrieval, agents and inference for language models, and take them from first prototype to daily use. Now building AI tools at ALTEN, after shipping in finance and hospitality.
 
----
+**[Portfolio](https://oelbourki.com/?utm_source=github)** &nbsp;·&nbsp; **[LinkedIn](https://www.linkedin.com/in/oelbourki)** &nbsp;·&nbsp; **[Email](mailto:otmane.elbourki@gmail.com)**
 
-## 🌱 Currently Learning
+## Projects
 
-- Advanced multi-agent orchestration patterns with LangGraph
-- GraphRAG optimization techniques for enterprise knowledge bases
-- LLM serving optimization (quantization, speculative decoding)
-- Production MLOps patterns for GenAI systems
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/oelbourki/AgenticDataAnalyst"><img src="assets/data-analyst.png" alt="A chart of customer ages made by the agent" /></a>
+      <h3><a href="https://github.com/oelbourki/AgenticDataAnalyst">Agentic Data Analyst</a></h3>
+      Ask a question about a CSV file. The agent writes the Python, runs it, repairs its own errors and shows you the chart.
+      <br /><br /><sub>LangGraph · Gemini · Streamlit</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://github.com/oelbourki/Real-Estate-AI-Deep-Agents"><img src="assets/real-estate.png" alt="The agent comparing two investment properties" /></a>
+      <h3><a href="https://github.com/oelbourki/Real-Estate-AI-Deep-Agents">Real Estate AI Deep Agents</a></h3>
+      Six specialist agents search listings, study the neighbourhood and calculate the return. The maths is done in tested Python, never by the model.
+      <br /><br /><sub>LangGraph · DeepAgents · FastAPI</sub>
+    </td>
+  </tr>
+</table>
 
----
+- **[codibox](https://github.com/oelbourki/codibox)**: runs Python written by an LLM in a Docker sandbox with no network access, and returns the charts and files. `pip install codibox`
+- **[Matrix](https://github.com/oelbourki/matrix)**: linear algebra from scratch, in plain Python and in CUDA for the GPU.
+- **[GitOps on Kubernetes](https://github.com/oelbourki/Inception-of-Things)**: push to Git, and Argo CD updates the cluster.
 
-## 🤝 Community & Open Source
+## Writing
 
-- **Founded** [1337AI](https://github.com/1337-Artificial-Intelligence) - AI community and resources
-- **Mentor** at ThinkAI & HackAI hackathons
-- Always open to collaborating on interesting AI/ML projects
+- [GraphRAG in production: hybrid retrieval that auditors can trust](https://oelbourki.com/writing/graphrag-production/?utm_source=github)
+- [Multi-agent orchestration with LangGraph: patterns that survive production](https://oelbourki.com/writing/multi-agent-orchestration/?utm_source=github)
 
----
+## Tools I use most
 
-## 📫 Let's Connect
+- **RAG and agents:** LangGraph, GraphRAG, Neo4j, pgvector, Qdrant, MCP
+- **Models and inference:** vLLM, AWQ/GPTQ, LoRA fine-tuning, PyTorch
+- **Evaluation:** RAG evaluation, LLM-as-judge, LangSmith
+- **Production:** Python, FastAPI, Docker, Kubernetes, Azure, GCP
 
-- 📧 **Email**: otmane.elbourki@gmail.com
-- 💼 **LinkedIn**: [linkedin.com/in/oelbourki](https://linkedin.com/in/oelbourki)
-- 🐙 **GitHub**: [github.com/oelbourki](https://github.com/oelbourki)
-- 📍 **Location**: Paris, France
+## Community
 
----
+I founded [1337 AI](https://github.com/1337-Artificial-Intelligence), a student AI community that grew to 300+ members, and mentored at the ThinkAI and HackAI hackathons.
 
-<p align="center">
-  <img src="https://komarev.com/ghpvc/?username=oelbourki&color=blueviolet&style=flat-square" alt="Profile views" />
-</p>
-
-<p align="center">
-  <em>Building the future of AI, one agent at a time 🤖</em>
-</p>
+I'm always glad to talk with teams working on production LLM systems, especially around Paris.
