@@ -4,7 +4,8 @@
     pip install fonttools uharfbuzz cairosvg
     python banner/generate.py
 
-Change the words in content.json, the drawing in artwork.py, or the layouts below.
+Change the words in content.json, the drawings in artwork.py and illustrations.py,
+or the layouts below.
 Text is converted to outlines, so the SVG looks the same everywhere without any font.
 """
 
@@ -16,6 +17,7 @@ import cairosvg
 import uharfbuzz as hb
 
 import artwork
+import illustrations
 
 HERE = Path(__file__).parent
 OUT = HERE.parent / "assets"
@@ -123,32 +125,40 @@ def linkedin():
 
 
 def github():
-    """1280 x 460. Larger text, because GitHub shows it at about half size."""
+    """1280 x 420. No name or links here: GitHub already shows them beside the README."""
     c, x = CONTENT, 618
-    body = art(-26, 12, 0.55) + bar(584, 52, 356, 6)
-    body += text(x, 78, 22, [["// " + c["role"].upper(), "orange", "mono"]], 0.8)
-    body += text(x, 136, 46, [[c["name"], "white", "bold"]], -1, 630)
-    body += text(x, 178, 27, [[c["headline"], "blue", "medium"]], 0, 630)
+    body = art(-26, -8, 0.55) + bar(584, 54, 312, 6)
+    body += text(x, 80, 22, [["// " + c["role"].upper(), "orange", "mono"]], 0.8)
+    body += text(x, 138, 39, [[c["headline"], "white", "bold"]], -0.7, 640)
+    body += text(x, 178, 24.5, [[c["focus"], "blue", "medium"]], 0, 640)
     for n, result in enumerate(c["results"]):
-        body += text(x, 246 + n * 80, 31, rich(result["text"]), -0.2, 640)
-        body += text(x, 277 + n * 80, 22, [[result["where"], "muted", "medium"]], 0, 640)
-    body += text(x, 404, 21, [[c["site"], "orange", "mono"], [" · " + c["extra"], "muted", "mono"]])
-    return page(1280, 460, body, radius=16)
+        body += text(x, 244 + n * 80, 31, rich(result["text"]), -0.2, 640)
+        body += text(x, 276 + n * 80, 22, [[result["where"], "muted", "medium"]], 0, 640)
+    return page(1280, 420, body, radius=16)
 
 
 def phone():
-    """720 x 640. Drawing on top, text below, readable on a phone."""
+    """720 x 620. Drawing on top, text below, readable on a phone."""
     c, x = CONTENT, 62
     body = '<g opacity=".9">' + art(62, -4, 0.6, with_pills=False) + "</g>"
-    body += '<linearGradient id="down" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#050b10" stop-opacity="0"/><stop offset="1" stop-color="#050b10"/></linearGradient><rect y="180" width="720" height="130" fill="url(#down)"/><rect y="309" width="720" height="331" fill="#050b10"/>'
-    body += bar(30, 322, 288, 6)
-    body += text(x, 344, 24, [["// " + c["role"].upper(), "orange", "mono"]], 0.5)
-    body += text(x, 400, 48, [[c["name"], "white", "bold"]], -1, 640)
-    body += text(x, 440, 29, [[c["headline"], "blue", "medium"]], 0, 640)
+    body += '<linearGradient id="down" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#050b10" stop-opacity="0"/><stop offset="1" stop-color="#050b10"/></linearGradient><rect y="170" width="720" height="130" fill="url(#down)"/><rect y="299" width="720" height="321" fill="#050b10"/>'
+    body += bar(30, 306, 282, 6)
+    body += text(x, 328, 24, [["// " + c["role"].upper(), "orange", "mono"]], 0.5)
+    body += text(x, 382, 38, [[c["headline"], "white", "bold"]], -0.7, 640)
+    body += text(x, 420, 24.5, [[c["focus"], "blue", "medium"]], 0, 640)
     for n, result in enumerate(c["results"]):
-        body += text(x, 502 + n * 76, 32, rich(result["text"]), -0.3, 640)
-        body += text(x, 534 + n * 76, 24, [[result["where"], "muted", "medium"]], 0, 640)
-    return page(720, 640, body, radius=16, glow=(0.6, 0.75))
+        body += text(x, 480 + n * 76, 32, rich(result["text"]), -0.3, 640)
+        body += text(x, 512 + n * 76, 24, [[result["where"], "muted", "medium"]], 0, 640)
+    return page(720, 620, body, radius=16, glow=(0.6, 0.75))
+
+
+def illustration(name):
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" width="640" height="260" role="img" aria-label="{name}"><defs>
+<radialGradient id="glow" cx=".5" cy=".5" r=".6"><stop stop-color="#14304a"/><stop offset="1" stop-color="#14304a" stop-opacity="0"/></radialGradient>
+<pattern id="dots" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="16" cy="18" r="1.6" fill="#16314a"/></pattern></defs>
+<rect width="640" height="260" rx="14" fill="#050b10"/><rect width="640" height="260" rx="14" fill="url(#glow)"/><rect width="640" height="260" rx="14" fill="url(#dots)"/>
+{illustrations.ALL[name]()}</svg>
+'''
 
 
 def button(label, primary=False):
@@ -171,6 +181,8 @@ def main():
         if png:
             cairosvg.svg2png(bytestring=svg.encode(), write_to=str(OUT / f"{name}.png"), scale=2)
         print(f"assets/{name}.svg  {len(svg) // 1024} KB")
+    for name in illustrations.ALL:
+        (OUT / f"project-{name}.svg").write_text(illustration(name), encoding="utf-8")
     for n, label in enumerate(CONTENT["buttons"]):
         (OUT / f"button-{label.lower()}.svg").write_text(button(label, primary=n == 0), encoding="utf-8")
 
