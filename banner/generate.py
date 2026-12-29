@@ -124,6 +124,20 @@ def linkedin():
     return page(1584, 396, body)
 
 
+def linkedin_classic():
+    """The first LinkedIn layout: skills on top, results below. Skills are the ones the headline leaves out."""
+    c, x = CONTENT, 830
+    body = art(227, 0, 0.5) + bar(800, 52, 292)
+    body += text(x, 74, 20, [["// " + c["classic"]["label"].upper(), "orange", "mono"]], 0.8)
+    body += text(x, 122, 37, [[c["classic"]["title"], "white", "bold"]], -0.6, 594)
+    body += text(x, 156, 23, [[c["classic"]["tools"], "blue", "medium"]], 0, 594)
+    for n, result in enumerate(c["results"]):
+        body += text(x, 212 + n * 62, 28, rich(result["text"]), 0, 594)
+        body += text(x, 237 + n * 62, 19, [[result["where"], "muted", "medium"]], 0, 594)
+    body += text(x, 338, 19, [[c["site"], "orange", "mono"]])
+    return page(1584, 396, body)
+
+
 def github():
     """1280 x 420. No name or links here: GitHub already shows them beside the README."""
     c, x = CONTENT, 618
@@ -175,7 +189,7 @@ def button(label, primary=False):
 
 def main():
     OUT.mkdir(exist_ok=True)
-    for name, layout, png in (("banner", github, True), ("banner-phone", phone, False), ("banner-linkedin", linkedin, True)):
+    for name, layout, png in (("banner", github, True), ("banner-phone", phone, False), ("banner-linkedin", linkedin, True), ("banner-linkedin-classic", linkedin_classic, True)):
         svg = layout()
         (OUT / f"{name}.svg").write_text(svg, encoding="utf-8")
         if png:
