@@ -1,14 +1,14 @@
 <a href="https://oelbourki.com/?utm_source=github">
   <picture>
     <source media="(max-width: 600px)" srcset="assets/banner-phone.svg" />
-    <img src="assets/banner.svg" width="100%" alt="AI Engineer at ALTEN. Production LLM and RAG, agentic AI. 3× LLM throughput at 47% lower cost with vLLM at Tetricks, a hospitality startup. Client reports cut from 4 hours to 30 minutes with a 6-agent platform at Impactera, a finance consultancy." />
+    <img src="assets/banner.svg" width="100%" alt="AI Engineer. Production LLM and RAG, agentic AI. 3× LLM throughput at 47% lower cost, from vLLM serving with quantized models. Client reports cut from 4 hours to 30 minutes with a 6-agent platform for finance consultants." />
   </picture>
 </a>
 <br /><br />
 
 I take LLM systems from first prototype to daily use, and measure that they work.
 
-At **Tetricks**, I built the vLLM serving stack with quantized models (AWQ/GPTQ) and dynamic batching; both figures compare it with the baseline setup. At **Impactera**, I mapped the reporting work with the consultants, then built the LangGraph platform that reads the documents, queries the data and drafts the report.
+At **Tetricks**, a hospitality startup, I built the vLLM serving stack with quantized models (AWQ/GPTQ) and dynamic batching: 3× the throughput of the baseline setup, at 47% lower cost. At **Impactera**, a finance consultancy, I mapped the reporting work with the consultants, then built the LangGraph platform that reads the documents, queries the data and drafts the report.
 
 <a href="https://oelbourki.com/?utm_source=github"><img src="assets/button-portfolio.svg" height="40" alt="Portfolio" /></a>
 <a href="https://www.linkedin.com/in/oelbourki"><img src="assets/button-linkedin.svg" height="40" alt="LinkedIn" /></a>

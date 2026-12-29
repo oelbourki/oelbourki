@@ -1,11 +1,11 @@
 {
   "name": "Otmane El Bourki",
-  "role": "AI Engineer @ ALTEN",
+  "role": "AI Engineer",
   "headline": "Production LLM & RAG · Agentic AI",
   "focus": "Inference Optimization · Cloud & MLOps · Evaluation",
   "results": [
-    { "text": "*3×* LLM throughput · *47%* lower cost", "where": "vLLM serving at Tetricks, a hospitality startup" },
-    { "text": "Client reports: *4* h → *30* min", "where": "6-agent platform at Impactera, a finance consultancy" }
+    {"text": "*3×* LLM throughput · *47%* lower cost", "where": "vLLM serving with quantized models"},
+    {"text": "Client reports: *4* h → *30* min", "where": "6-agent platform for finance consultants"}
   ],
   "site": "oelbourki.com",
   "extra": "codibox on PyPI",
