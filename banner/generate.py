@@ -118,9 +118,9 @@ def linkedin():
     body += text(x, 76, 20, [["// " + c["linkedin_label"].upper(), "orange", "mono"]], 0.8)
     for n, result in enumerate(c["results"]):
         parts = [[bit, "orange" if m % 2 else "white", "bold"] for m, bit in enumerate(result["text"].split("*")) if bit]
-        body += text(x, 134 + n * 98, 37, parts, -0.6, 700)
-        body += text(x, 169 + n * 98, 23, [[result["where"], "blue", "medium"]], 0, 700)
-    body += text(x, 336, 19, [[c["site"], "orange", "mono"], [" · " + c["extra"], "muted", "mono"]])
+        body += text(x, 137 + n * 100, 34, parts, -0.6, 594)  # keep text left of x = 1424, the edges can be cropped
+        body += text(x, 174 + n * 100, 27, [[result["where"], "blue", "medium"]], 0, 594)
+    body += text(x, 336, 21, [[c["site"], "orange", "mono"]])
     return page(1584, 396, body)
 
 
