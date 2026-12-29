@@ -5,8 +5,8 @@
   "focus": "Inference Optimization · Cloud & MLOps · Evaluation",
   "linkedin_label": "Results in production",
   "classic": {
-    "label": "GenAI in production",
-    "results": ["*3×* LLM throughput with vLLM · *47%* lower cost", "*6*-agent platform · client reports: *4* h → *30* min"]
+    "label": "GenAI engineering",
+    "results": ["*3×* LLM throughput with vLLM · *47%* lower cost", "Client reports: *4* h → *30* min with *6* AI agents"]
   },
   "results": [
     {"text": "*3×* LLM throughput · *47%* lower cost", "where": "vLLM serving with quantized models"},
